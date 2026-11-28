@@ -64,6 +64,15 @@ if (await page.locator('.welcome').count() !== 1 || await page.locator('.msg').c
 }
 console.log('✓ 新对话正常');
 
+// 新对话后欢迎页是克隆出来的，点内置示例必须仍能发出（事件委托回归）
+const exampleDone = page.waitForResponse((r) => r.url().includes('/api/chat'), { timeout: 90_000 });
+await page.locator('.example').first().click();
+const exampleRes = await exampleDone;
+if (exampleRes.status() !== 200) throw new Error(`示例问题请求失败：${exampleRes.status()}`);
+await page.locator('.msg-bot .card').first().waitFor({ timeout: 90_000 });
+if (await page.locator('.msg-user').count() !== 1) throw new Error('新对话后点示例没有发出消息');
+console.log('✓ 新对话后点内置示例可正常发出');
+
 const mobile = await browser.newPage({ ignoreHTTPSErrors: true, viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
 watch(mobile);
 await mobile.goto(BASE, { waitUntil: 'networkidle' });

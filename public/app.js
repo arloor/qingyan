@@ -745,11 +745,11 @@ function syncChipUI() {
   renderContext();
 }
 function bindExamples() {
-  const box = $('#examples');
-  if (!box) return;
-  box.addEventListener('click', (event) => {
+  // 事件委托绑在对话区上：点「+」新建对话后欢迎页是克隆出来的新节点，
+  // 直接绑 #examples 会失效（旧 bug：新建对话后点示例没反应）。
+  els.chat.addEventListener('click', (event) => {
     const btn = event.target.closest('.example');
-    if (!btn) return;
+    if (!btn || state.streaming) return;
     const text = btn.querySelector('span:last-child')?.textContent?.trim();
     if (!text) return;
     els.input.value = text;
@@ -892,7 +892,9 @@ function buildWelcome() {
   return welcomeTemplate.cloneNode(true);
 }
 
-let welcomeTemplate = null;/* ---------------- 连接状态 ---------------- */
+let welcomeTemplate = null;
+
+/* ---------------- 连接状态 ---------------- */
 
 async function checkHealth() {
   try {
