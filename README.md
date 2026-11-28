@@ -132,7 +132,8 @@ docs/         界面截图
 | --- | --- | --- |
 | `DEEPSEEK_API_KEY` | 空 | 必填，缺失时页面会显示「待配置 Key」 |
 | `DEEPSEEK_BASE_URL` | `https://api.deepseek.com` | OpenAI 兼容接口地址，可指向代理 |
-| `DEEPSEEK_MODEL` | `deepseek-chat` | 课堂演示建议用 `deepseek-chat`；`deepseek-reasoner` 更慢 |
+| `DEEPSEEK_MODEL` | `deepseek-flash` | 官方当前的快模型（DeepSeek-V4.1-Flash）；`deepseek-v4-pro` 更强也更贵。旧名 `deepseek-chat` 仍可调用，会被路由到 V4.1-Flash |
+| `DEEPSEEK_THINKING` | `false` | 是否开启思考模式。`deepseek-flash` 默认思考，会先消耗 token 再输出正文；课堂场景建议关闭 |
 | `HOST` / `PORT` | `127.0.0.1` / `5173` | 监听地址与端口 |
 | `HTTPS_CERT` / `HTTPS_KEY` | 空 | 同时填写才启用 HTTPS；局域网语音输入需要 |
 | `TEMPERATURE` | `0.6` | 建议 0.4–0.8 |

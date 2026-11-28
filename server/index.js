@@ -36,6 +36,7 @@ const requestHandler = async (req, res) => {
       return sendJson(res, 200, {
         ok: true,
         model: config.model,
+        thinking: config.thinking,
         configured: Boolean(config.apiKey),
         mock: config.mock,
       });

@@ -57,7 +57,9 @@ export function loadConfig({ argv = process.argv, env = process.env } = {}) {
     host: pick('HOST', '127.0.0.1'),
     apiKey: (pick('DEEPSEEK_API_KEY', '') || '').trim(),
     baseUrl: allowedBaseUrl(pick('DEEPSEEK_BASE_URL', DEFAULT_BASE_URL)),
-    model: pick('DEEPSEEK_MODEL', 'deepseek-chat'),
+    // 当前官方模型名：deepseek-flash（DeepSeek-V4.1-Flash）/ deepseek-v4-pro
+    model: pick('DEEPSEEK_MODEL', 'deepseek-flash'),
+    thinking: String(pick('DEEPSEEK_THINKING', 'false')).toLowerCase() === 'true',
     temperature: Number(pick('TEMPERATURE', 0.6)) || 0.6,
     maxTokens: Number(pick('MAX_TOKENS', 1600)) || 1600,
     mock: argv.includes('--mock'),

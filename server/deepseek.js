@@ -40,6 +40,9 @@ export async function streamDeepSeek({ config, messages, onText, signal }) {
         temperature: config.temperature,
         max_tokens: config.maxTokens,
         response_format: { type: 'json_object' },
+        // deepseek-flash 默认开启思考模式，思考内容会先烧掉 max_tokens，
+        // 导致正文为空。课堂需要快，默认显式关闭。
+        thinking: { type: config.thinking ? 'enabled' : 'disabled' },
       }),
       signal: combined,
     });

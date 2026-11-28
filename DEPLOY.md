@@ -11,7 +11,7 @@
                 127.0.0.1:5173 (qingyan.service，Node，只监听本机)
                      │
                      ▼
-              api.deepseek.com (deepseek-chat)
+              api.deepseek.com (deepseek-flash，非思考模式)
 ```
 
 - TLS 证书由服务器上的 acme.sh 维护（`arloor.dev` 证书的 SAN 已包含 `moontell.cn`、`*.moontell.cn`），到期前自动续；代理容器每次重启会重新读取 `/root/.acme.sh/output/`。
@@ -56,7 +56,8 @@ journalctl -u ddns --since '2 minutes ago' | grep moontell
 ```
 DEEPSEEK_API_KEY=...
 DEEPSEEK_BASE_URL=https://api.deepseek.com
-DEEPSEEK_MODEL=deepseek-chat
+DEEPSEEK_MODEL=deepseek-flash
+DEEPSEEK_THINKING=false
 HOST=127.0.0.1
 PORT=5173
 TEMPERATURE=0.6
