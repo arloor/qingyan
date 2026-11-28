@@ -270,9 +270,6 @@ function buildStructuredBody(payload, body) {
   for (const block of renderMarkdown(payload.reply)) reply.appendChild(block);
   body.appendChild(reply);
 
-  const strip = renderScores(payload.scores);
-  if (strip) body.appendChild(strip);
-
   const cards = el('div', 'cards');
   cards.appendChild(renderCard('feasibility', payload.feasibility));
   cards.appendChild(renderCard('safety', payload.safety_risk));
@@ -280,7 +277,21 @@ function buildStructuredBody(payload, body) {
   cards.appendChild(renderCard('consensus', payload.consensus));
   const improvements = asList(payload.improvements);
   if (improvements.length) cards.appendChild(renderCard('improvements', improvements));
-  body.appendChild(cards);
+
+  // 闲聊/追问类回答没有评估内容时，只显示回复，不铺满「暂无」卡片
+  const hasEvaluation = [
+    payload.feasibility,
+    payload.safety_risk,
+    payload.compliance_risk,
+    payload.consensus,
+    improvements,
+  ].some((list) => asList(list).length > 0);
+
+  if (hasEvaluation) {
+    const strip = renderScores(payload.scores);
+    if (strip) body.appendChild(strip);
+    body.appendChild(cards);
+  }
 }
 
 function normalizePayload(payload, raw) {
