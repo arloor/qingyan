@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-text-size="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="面向社区公共空间适老化改造的建议评估助手：和学生一起评估养犬卫生、休憩健身设施、上下楼、楼道堆物等建议的可行性、安全与合规风险。" />
+  <meta name="theme-color" content="#0b6b62" />
+  <title>青言 · 社区适老化改造建议评估</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#composer">跳到输入框</a>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 12 3l9 7.5" />
+            <path d="M5.5 9.5V21h13V9.5" />
+            <path d="M9.5 21v-5.5h5V21" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>青言<span class="dot">·</span><span class="brand-role">社区公共空间适老化改造</span></h1>
+          <p>把建议讲给我听，我陪你一起把风险和共识想在前面</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="status" id="status" data-state="unknown" title="服务连接状态">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text">连接中</span>
+        </span>
+        <button class="icon-btn" id="textSizeBtn" type="button" title="调整字号" aria-label="调整字号，当前为标准">
+          <span aria-hidden="true">Aa</span>
+        </button>
+        <button class="icon-btn" id="newChatBtn" type="button" title="开始新对话" aria-label="开始新对话">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="context-bar" aria-label="场景设定">
+      <div class="context-head">
+        <span class="context-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16M4 12h16M4 18h10"/>
+          </svg>
+        </span>
+        <span class="context-label">场景</span>
+        <span class="context-summary" id="contextSummary">未选择</span>
+        <button class="context-toggle" id="contextToggle" type="button" aria-expanded="true" aria-controls="contextPanel">
+          <span id="contextToggleText">收起</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </button>
+      </div>
+      <div class="context-panel" id="contextPanel">
+        <div class="context-row">
+          <span class="context-label">问题类型</span>
+          <div class="chips" id="problemChips" role="group" aria-label="选择问题类型"></div>
+        </div>
+        <div class="context-row">
+          <span class="context-label">空间位置</span>
+          <div class="chips" id="spaceChips" role="group" aria-label="选择空间位置"></div>
+        </div>
+        <div class="context-row">
+          <span class="context-label">主要人群</span>
+          <div class="chips" id="peopleChips" role="group" aria-label="选择主要使用人群"></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="chat" id="chat" aria-live="polite" aria-relevant="additions" aria-label="对话内容">
+      <div class="welcome" id="welcome">
+        <div class="welcome-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5V6a2 2 0 0 1 2-2h9.5L20 8.5V19.5a.5.5 0 0 1-.5.5h-15a.5.5 0 0 1-.5-.5Z" />
+            <path d="M8 10.5h6M8 14.5h8" />
+          </svg>
+        </div>
+        <h2>同学，把你的社区改造建议说给我听</h2>
+        <p>小区改造动的是大家共用的地方，所以我会多看一层：<strong>能不能做</strong>、<strong>会不会出事</strong>、<strong>合不合规</strong>、<strong>邻居们认不认</strong>。选好问题类型和空间，判断会更准。</p>
+        <div class="examples" id="examples">
+          <p class="examples-title">四个社区问题，可以这样提：</p>
+          <button type="button" class="example">
+            <span class="example-tag">养犬卫生</span>
+            <span>在楼道口和绿化带放宠物便袋箱，再配合物业巡查，能不能解决粪便问题？</span>
+          </button>
+          <button type="button" class="example">
+            <span class="example-tag">休憩设施</span>
+            <span>在每栋楼下的空地放两组适老健身器材，让老人下楼就能用，可行吗？</span>
+          </button>
+          <button type="button" class="example">
+            <span class="example-tag">上下楼</span>
+            <span>给没有电梯的 6 层老楼加装电梯，玻璃井道贴着外墙建，怎么推进？</span>
+          </button>
+          <button type="button" class="example">
+            <span class="example-tag">楼道堆物</span>
+            <span>老人习惯把纸板堆在楼道，物业要清走，能不能在楼下设个集中暂存点？</span>
+          </button>
+        </div>
+        <p class="welcome-note">较长的建议可以分点写，我会按点评估。</p>
+      </div>
+    </main>
+
+    <footer class="composer-wrap">
+      <form class="composer" id="composer" autocomplete="off">
+        <label class="sr-only" for="input">输入你的改造建议或问题</label>
+        <div class="recording-bar" id="recordingBar" hidden>
+          <span class="recording-dot" aria-hidden="true"></span>
+          <span class="recording-text">正在听…请说话</span>
+          <span class="recording-time" id="recordingTime">0:00</span>
+          <span class="recording-tip">再点一次麦克风结束</span>
+        </div>
+        <textarea id="input" name="input" rows="1" maxlength="2000"
+          placeholder="写下你的改造建议，也可以点麦克风说…"></textarea>
+        <div class="composer-row">
+          <span class="hint" id="hint">Enter 发送 · Shift+Enter 换行</span>
+          <div class="composer-actions">
+            <button type="button" class="mic" id="micBtn" aria-label="语音输入" aria-pressed="false"
+              title="语音输入（说话自动转成文字）">
+              <span class="mic-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="3" width="6" height="11" rx="3" />
+                  <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6" />
+                </svg>
+              </span>
+              <span class="sr-only">语音输入</span>
+            </button>
+            <button type="submit" class="send" id="sendBtn" aria-label="发送">
+              <span class="send-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h13M13 6l6 6-6 6" />
+                </svg>
+              </span>
+              <span class="send-label">发送</span>
+            </button>
+          </div>
+        </div>
+      </form>
+      <p class="disclaimer">本工具用于教学交流，结论供参考，不替代业主表决程序、施工图审查、法律意见与主管部门审批。</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "qingyan",
+  "version": "0.2.0",
+  "private": true,
+  "description": "青言 —— 社区公共空间适老化改造建议评估对话机器人（DeepSeek 驱动）",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "mock": "node server/index.js --mock",
+    "cert": "pwsh -NoProfile -File scripts/dev-cert.ps1",
+    "test": "node tests/smoke.mjs",
+    "test:voice": "node tests/voice.mjs",
+    "test:ui": "node tests/ui.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  }
+}
