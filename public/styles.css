@@ -263,7 +263,14 @@ button, textarea, input { font: inherit; color: inherit; }
 .welcome-note { font-size: 0.82rem !important; color: var(--muted) !important; margin-top: 10px !important; }
 
 /* 消息 */
-.msg { max-width: 880px; margin: 0 auto 22px; animation: rise 0.28s ease both; }
+/* 注意：.chat 是 flex 列容器，.msg 必须占满整行（width:100%），
+   否则用户消息缩小成内容宽度后会整体漂到右侧。 */
+.msg {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto 22px;
+  animation: rise 0.28s ease both;
+}
 .msg-head { display: flex; align-items: center; gap: 9px; margin-bottom: 7px; }
 .msg-user .msg-head { justify-content: flex-end; }
 .avatar {
@@ -278,7 +285,6 @@ button, textarea, input { font: inherit; color: inherit; }
 .msg-time { font-size: 0.72rem; color: var(--muted); }
 
 .msg-user { display: flex; flex-direction: column; align-items: flex-end; }
-.msg-user .msg-head { width: min(86%, 640px); justify-content: flex-end; }
 .bubble-user {
   max-width: min(86%, 640px);
   padding: 11px 16px;
@@ -289,6 +295,8 @@ button, textarea, input { font: inherit; color: inherit; }
   word-break: break-word;
   color: #3c332a;
 }
+/* 表头只包住自己的内容，不参与撑宽 */
+.msg-user .msg-head { width: fit-content; max-width: 100%; }
 .msg-bot .body {
   padding: clamp(14px, 2.4vw, 20px);
   background: var(--surface);
